@@ -26,10 +26,14 @@ jobs:
 
       - name: Build executable
         run: |
-          pyinstaller --onefile --name network-agent src/main.py
+          pyinstaller --onefile --name network-agent --paths . src/main.py
 
-      - name: Upload executable
+      - name: Include environment template
+        run: |
+          Copy-Item .env.example dist/.env.example
+
+      - name: Upload deployment artifact
         uses: actions/upload-artifact@v4
         with:
           name: network-agent-windows
-          path: dist/network-agent.exe
+          path: dist/
